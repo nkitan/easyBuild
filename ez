@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# ez [--fast|--native] <source.c|cpp|cc|cxx> [program args...]
+# Build + run one C/C++ file. Default is the fast (-O2) build; --native
+# uses -O3 -march=native (see native.sh).
+set -euo pipefail
+
+usage() {
+    echo "Usage: ez [--fast|--native] <source> [program args...]" >&2
+    echo "Builds a single C/C++ file and runs it (default: fast.sh)." >&2
+}
+
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+    usage
+    exit 0
+fi
+
+mode="fast"
+if [[ "${1:-}" == "--fast" || "${1:-}" == "--native" ]]; then
+    mode="${1#--}"
+    shift
+fi
+if [[ $# -lt 1 ]]; then
+    usage
+    exit 2
+fi
+
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+helper="$script_dir/$mode.sh"
+if [[ ! -x "$helper" ]]; then
+    helper="$(command -v "$mode.sh" || true)"
+fi
+[[ -n "${helper:-}" && -x "$helper" ]] || {
+    echo "ez: could not find $mode.sh next to ez or on PATH" >&2
+    exit 1
+}
+
+exec "$helper" "$@"
