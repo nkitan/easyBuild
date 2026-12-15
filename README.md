@@ -1,28 +1,50 @@
 # easyBuild
-workflow enhancement tool to speed up builds
-written in shell script.
 
-USAGE
-------
+A planned workflow-enhancement tool to speed up builds, written in shell
+script.
 
-1. Clone the Repository                                                                                                       
-`git clone https://github.com/nkitan/easyBuild`  
+## Status
 
-2. run the Install Script                                                                                               
-`bash install.sh`  
+This repository is currently a placeholder: it contains only this README
+and the `LICENSE` file. No install script, `ez` launcher, or
+`fast.sh`/`native.sh` build scripts have ever been committed. The design
+below is preserved from the original README as the intended direction —
+the commands in it do **not** exist yet.
 
-3. restart your shell                                                                                               
+## Intended design
 
-4. run the tool using ez                                                                                               
-`ez cfile.c`
+Build/run C/C++ files quickly from the shell:
 
-alternatively, you can source your current .bashrc / .zshrc / .aliases file                                                                                               
-you can also use the files individually without installing by simply calling the fast / native.sh files using bash                                                                                               
-`bash native.sh cfile.c`                                                                                               
+```bash
+# Intended (not yet implemented):
+bash install.sh      # install, then restart your shell
+ez cfile.c           # build + run via the `ez` command
+```
 
-or                                                                                               
+…or, without installing, call the fast/native build scripts directly:
 
-`bash fast.sh cfile.c`                                                                                               
+```bash
+bash native.sh cfile.c
+bash fast.sh cfile.c
+```
+
+Once an implementation lands, this README will gain exact install/run
+commands matching the scripts actually present in the repo.
+
+## Quick start
+
+There is nothing to install or run yet.
+
+## Project structure
+
+```
+LICENSE
+README.md
+```
+
+## Development
+
+No build, test or lint tooling exists yet.
 
 ## License
 
