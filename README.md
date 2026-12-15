@@ -23,3 +23,7 @@ you can also use the files individually without installing by simply calling the
 or                                                                                               
 
 `bash fast.sh cfile.c`                                                                                               
+
+## License
+
+MIT — see [LICENSE](LICENSE).
